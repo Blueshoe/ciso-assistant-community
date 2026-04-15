@@ -5,10 +5,10 @@ services:
     pull_policy: always
     restart: always
     environment:
-      - ALLOWED_HOSTS=backend,localhost
-      - CISO_ASSISTANT_URL=https://localhost:8443
-      - DJANGO_DEBUG=True
-      - AUTH_TOKEN_TTL=7200
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-backend,localhost}
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL:-https://localhost:8443}
+      - DJANGO_DEBUG=${DJANGO_DEBUG:-True}
+      - AUTH_TOKEN_TTL=${AUTH_TOKEN_TTL:-7200}
       - HOME=/tmp
       - XDG_CACHE_HOME=/tmp/.cache
       - XDG_CONFIG_HOME=/tmp/.config
@@ -42,7 +42,7 @@ services:
     restart: always
     environment:
       - ALLOWED_HOSTS=backend,localhost
-      - CISO_ASSISTANT_URL=https://localhost:8443
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL:-https://localhost:8443}
       - DJANGO_DEBUG=False
       - AUTH_TOKEN_TTL=7200
       - HOME=/tmp
@@ -106,7 +106,7 @@ services:
     container_name: caddy
     image: caddy:2.11.2
     environment:
-      - CISO_ASSISTANT_URL=https://localhost:8443
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL:-https://localhost:8443}
     depends_on:
       backend:
         condition: service_healthy
